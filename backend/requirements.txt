@@ -1,0 +1,7 @@
+asyncpg>=0.30,<1
+fastapi>=0.115,<1
+mediapipe>=0.10.21,<1
+numpy>=1.26,<3
+opencv-contrib-python>=4.11,<6
+python-multipart>=0.0.20,<1
+uvicorn[standard]>=0.34,<1
