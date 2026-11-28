@@ -96,9 +96,13 @@ export function DriveAwareDashboard() {
     audioRef.current ??= new AudioContext()
     void audioRef.current.resume()
   }, [])
-  const setAlertsEnabled = useCallback((enabled: boolean) => {
-    if (enabled) prepareAlerts()
-    setSoundOn(enabled)
+  const toggleAlerts = useCallback(() => {
+    try {
+      prepareAlerts()
+    } catch {
+      // Keep the alert preference toggle usable even when audio is unavailable.
+    }
+    setSoundOn((current) => !current)
   }, [prepareAlerts])
 
   const addEvent = useCallback((label: string, detail: string, severity: EventItem['severity']) => {
@@ -422,8 +426,8 @@ export function DriveAwareDashboard() {
           </div>
 
           <section className="telemetry-strip panel"><div className="telemetry-title"><div className="telemetry-icon"><Gauge /></div><span><b>Vehicle telemetry</b><small>Hardware integration unavailable</small></span></div><div className="telemetry-value"><small>SPEED</small><b>— <i>km/h</i></b></div><div className="telemetry-value"><small>ACCELERATION</small><b>— <i>m/s²</i></b></div><div className="telemetry-value"><small>TRIP DISTANCE</small><b>— <i>km</i></b></div><div className="telemetry-empty"><MicOff /> No vehicle connected <span>·</span> No synthetic data shown</div></section>
-          <SachetSafetyToolkit alertsEnabled={soundOn} onAlertsChange={setAlertsEnabled} />
-          <footer className="page-footer"><span>SACHET VAHAN <span>·</span> ADVANCED PROTOTYPE</span><span>EXPERIMENTAL SAFETY RESEARCH <span>·</span> NOT FOR DRIVING USE</span><span>SOUMEE MAITY · CO-DEVELOPER &nbsp; / &nbsp; HARSH KUMAR · LEAD DEVELOPER</span><button onClick={() => setAlertsEnabled(!soundOn)} aria-pressed={soundOn} title={soundOn ? 'Mute alert sounds' : 'Enable alert sounds'}>{soundOn ? <AudioLines /> : <MicOff />}{soundOn ? 'Alerts on' : 'Alerts muted'}</button></footer>
+          <SachetSafetyToolkit alertsEnabled={soundOn} onAlertsChange={toggleAlerts} />
+          <footer className="page-footer"><span>SACHET VAHAN <span>·</span> ADVANCED PROTOTYPE</span><span>EXPERIMENTAL SAFETY RESEARCH <span>·</span> NOT FOR DRIVING USE</span><span>SOUMEE MAITY · CO-DEVELOPER &nbsp; / &nbsp; HARSH KUMAR · LEAD DEVELOPER</span><button type="button" onClick={toggleAlerts} aria-pressed={soundOn} title={soundOn ? 'Mute alert sounds' : 'Enable alert sounds'}>{soundOn ? <AudioLines /> : <MicOff />}{soundOn ? 'Alerts on' : 'Alerts muted'}</button></footer>
         </div>
       </section>
     </main>

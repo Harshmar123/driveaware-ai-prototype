@@ -55,7 +55,7 @@ const coachPrompts = [
   'If you feel tired, find a safe place to stop and take a break. Do not continue drowsy.',
 ]
 
-export function SachetSafetyToolkit({ alertsEnabled, onAlertsChange }: { alertsEnabled: boolean; onAlertsChange: (enabled: boolean) => void }) {
+export function SachetSafetyToolkit({ alertsEnabled, onAlertsChange }: { alertsEnabled: boolean; onAlertsChange: () => void }) {
   const [category, setCategory] = useState<Category>('All systems')
   const [vehicle, setVehicle] = useState<'Car' | 'Bike'>('Car')
   const [promptIndex, setPromptIndex] = useState(0)
@@ -102,7 +102,7 @@ export function SachetSafetyToolkit({ alertsEnabled, onAlertsChange }: { alertsE
           <div className="bike-guardian-tags"><span><Radar /> Rear approach radar</span><span><Activity /> IMU shock + fall cues</span><span><Bluetooth /> Optional hazard beacon</span></div>
         </div>
         <div className="bike-guardian-side">
-          <button type="button" className="bike-alert-toggle" aria-pressed={alertsEnabled} onClick={() => onAlertsChange(!alertsEnabled)}><span><BellRing /> Sound + vibration alerts</span><strong>{alertsEnabled ? 'ON' : 'OFF'}</strong></button>
+          <button type="button" className="bike-alert-toggle" aria-label="Sound and vibration alerts" aria-pressed={alertsEnabled} onClick={onAlertsChange}><span><BellRing /> Sound + vibration alerts</span><strong>{alertsEnabled ? 'ON' : 'OFF'}</strong></button>
           <div className="bike-alert-status" role="status"><i className={alertsEnabled ? 'alerts-live' : ''} />{alertsEnabled ? 'Warning channel enabled' : 'Warning channel muted'}</div>
           <p className="bike-guardian-note">Concept only: this preview has no bike radar, IMU or connected hazard feed. Alerts need compatible hardware and validation; sound starts after monitoring is started.</p>
         </div>
