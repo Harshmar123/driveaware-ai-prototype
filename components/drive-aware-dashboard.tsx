@@ -4,6 +4,7 @@ import {
   Activity,
   AlertTriangle,
   ArrowUpRight,
+  Bike,
   AudioLines,
   Camera,
   CarFront,
@@ -33,6 +34,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { SachetSafetyToolkit } from '@/components/sachet-safety-toolkit'
 
 type DetectorState = 'idle' | 'loading' | 'active' | 'error'
 type InputMode = 'camera' | 'video'
@@ -346,9 +348,9 @@ export function DriveAwareDashboard() {
   return (
     <main className="app-shell">
       <aside className={`sidebar ${navOpen ? 'sidebar-open' : ''}`}>
-        <a className="brand" href="#overview" aria-label="DriveAware home">
-          <span className="brand-mark"><Activity /></span>
-          <span className="brand-word">driveaware<span>.ai</span><small>SAFETY INTELLIGENCE</small></span>
+        <a className="brand" href="#overview" aria-label="Sachet Vahan home">
+          <span className="brand-mark"><CarFront /></span>
+          <span className="brand-word">Sachet<span> Vahan</span><small>SAFETY INTELLIGENCE</small></span>
         </a>
         <div className="nav-label">WORKSPACE</div>
         <nav className="main-nav" aria-label="Main navigation">
@@ -373,9 +375,16 @@ export function DriveAwareDashboard() {
         </header>
 
         <div className="dashboard-content">
-          <div className="page-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> DRIVEAWARE / FIELD TEST 01</div><h1>Safety overview</h1><p>Live driver monitoring &nbsp;·&nbsp; laptop prototype</p></div><div className="heading-actions"><button className="session-select"><span className="session-dot" />{sessionStarted ? 'Session active' : 'No active session'}<ChevronDown /></button><button className="primary-button" onClick={detector === 'active' ? stopSession : startCamera} disabled={detector === 'loading'}>{detector === 'loading' ? <LoaderCircle className="spin" /> : detector === 'active' ? <Pause /> : <Play />}{detector === 'active' ? 'End session' : detector === 'loading' ? 'Starting…' : 'Start monitoring'}</button></div></div>
+          <div className="page-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> SACHET VAHAN / DRIVE SAFETY PROTOTYPE</div><h1>Sachet Vahan</h1><p>Connected mobility safety &nbsp;·&nbsp; car + two-wheeler prototype</p></div><div className="heading-actions"><button className="session-select"><span className="session-dot" />{sessionStarted ? 'Session active' : 'No active session'}<ChevronDown /></button><button className="primary-button" onClick={detector === 'active' ? stopSession : startCamera} disabled={detector === 'loading'}>{detector === 'loading' ? <LoaderCircle className="spin" /> : detector === 'active' ? <Pause /> : <Play />}{detector === 'active' ? 'End session' : detector === 'loading' ? 'Starting…' : 'Start monitoring'}</button></div></div>
 
           <section className="status-strip" aria-label="System status"><div className="system-state"><span className={`state-indicator ${detector === 'active' ? 'state-live' : detector === 'error' ? 'state-error' : ''}`} /><span><b>{detector === 'active' ? 'Monitoring active' : detector === 'loading' ? 'Connecting to camera' : detector === 'error' ? 'Setup required' : 'System standby'}</b><small>{detector === 'active' ? 'Local Python + MediaPipe analysis running' : 'Start a session to initialize local analysis'}</small></span></div><div className="strip-divider" /><div className="strip-meta"><Radio /><span>INPUT SOURCE</span><b>{detector === 'active' ? (mode === 'camera' ? 'Live camera' : 'Video file') : 'Not connected'}</b></div><div className="strip-divider" /><div className="strip-meta"><Clock3 /><span>SESSION TIME</span><b>{sessionStarted ? `${mm}:${ss}` : '— — : — —'}</b></div><div className="strip-divider" /><div className="strip-meta"><Shield /><span>PROCESSING</span><b>Local API</b></div></section>
+
+          <section className="sachet-hero" aria-label="Sachet Vahan intelligent mobility safety">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/yg4HhKErUG_ldPZ4k6jvQCRTvxq1INghtYjPofJhl8PD28H2p2Im3XM6iZIyQ4SnqeLUmLHpOqqZEQ4zmbgLhaORbdm26akODpWyI6aS9Z5a_O7v6FBqE2EamGF_-WWbqfuWohXKRj5XRF0agz-xFRSTYhGrSlxdmjyrdfMIcj8_hwvPCcO3T7qNFxvv0UAS-yRYYabAWKF9V5liAF6Skru0hq8GyMW.jpg" alt="Night-time smart vehicle dashboard showing a 3D-style route visualization in rainy conditions" />
+            <div className="sachet-hero-shade" />
+            <div className="sachet-hero-content"><span className="hero-label"><span /> INTELLIGENT MOBILITY · INDIA</span><h2>Arrive safer.<br /><span>Drive with awareness.</span></h2><p>One calm co-pilot for driver wellbeing, road conditions and vehicle readiness.</p><div className="hero-tags"><span><CarFront /> LMV</span><span><Bike /> TWO-WHEELER ADD-ON</span><span><Activity /> CONTEXT-AWARE AI</span></div></div>
+            <div className="hero-visual-label"><span>3D ROAD VIEW</span><small>CONCEPT VISUAL · NOT LIVE SENSOR DATA</small></div>
+          </section>
 
           {errorMessage && <div className="error-banner" role="alert"><AlertTriangle /><span>{errorMessage}</span><button aria-label="Dismiss error" onClick={() => setErrorMessage('')}><X /></button></div>}
 
@@ -400,7 +409,8 @@ export function DriveAwareDashboard() {
           </div>
 
           <section className="telemetry-strip panel"><div className="telemetry-title"><div className="telemetry-icon"><Gauge /></div><span><b>Vehicle telemetry</b><small>Hardware integration unavailable</small></span></div><div className="telemetry-value"><small>SPEED</small><b>— <i>km/h</i></b></div><div className="telemetry-value"><small>ACCELERATION</small><b>— <i>m/s²</i></b></div><div className="telemetry-value"><small>TRIP DISTANCE</small><b>— <i>km</i></b></div><div className="telemetry-empty"><MicOff /> No vehicle connected <span>·</span> No synthetic data shown</div></section>
-          <footer className="page-footer"><span>DRIVEAWARE AI <span>·</span> ADVANCED PROTOTYPE</span><span>EXPERIMENTAL SAFETY RESEARCH <span>·</span> NOT FOR DRIVING USE</span><button onClick={() => { if (!soundOn) { audioRef.current ??= new AudioContext(); void audioRef.current.resume() } setSoundOn((value) => !value) }} aria-pressed={soundOn} title={soundOn ? 'Mute alert sounds' : 'Enable alert sounds'}>{soundOn ? <AudioLines /> : <MicOff />}{soundOn ? 'Alerts on' : 'Alerts muted'}</button></footer>
+          <SachetSafetyToolkit />
+          <footer className="page-footer"><span>SACHET VAHAN <span>·</span> ADVANCED PROTOTYPE</span><span>EXPERIMENTAL SAFETY RESEARCH <span>·</span> NOT FOR DRIVING USE</span><span>SOUMEE MAITY · CO-DEVELOPER &nbsp; / &nbsp; HARSH KUMAR · LEAD DEVELOPER</span><button onClick={() => { if (!soundOn) { audioRef.current ??= new AudioContext(); void audioRef.current.resume() } setSoundOn((value) => !value) }} aria-pressed={soundOn} title={soundOn ? 'Mute alert sounds' : 'Enable alert sounds'}>{soundOn ? <AudioLines /> : <MicOff />}{soundOn ? 'Alerts on' : 'Alerts muted'}</button></footer>
         </div>
       </section>
     </main>

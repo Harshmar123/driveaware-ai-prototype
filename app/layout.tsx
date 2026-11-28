@@ -3,9 +3,9 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'DriveAware AI | Safety Overview',
-  description: 'An experimental driver monitoring prototype using a local Python, OpenCV, and MediaPipe API with PostgreSQL event history.',
-  applicationName: 'DriveAware AI',
+  title: 'Sachet Vahan | Intelligent Mobility Safety',
+  description: 'Sachet Vahan is a car and two-wheeler mobility safety prototype with driver monitoring, voice coaching and road-awareness concepts.',
+  applicationName: 'Sachet Vahan',
   generator: 'Next.js',
   icons: {
     icon: [
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#0c141d',
+  themeColor: '#071421',
 }
 
 export default function RootLayout({
