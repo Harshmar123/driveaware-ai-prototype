@@ -5,6 +5,8 @@ import {
   AlertTriangle,
   AudioLines,
   Bike,
+  BellRing,
+  Bluetooth,
   CarFront,
   Check,
   CloudRain,
@@ -14,6 +16,7 @@ import {
   MapPin,
   Newspaper,
   ParkingCircle,
+  Radar,
   Signpost,
   Siren,
   Sparkles,
@@ -52,7 +55,7 @@ const coachPrompts = [
   'If you feel tired, find a safe place to stop and take a break. Do not continue drowsy.',
 ]
 
-export function SachetSafetyToolkit() {
+export function SachetSafetyToolkit({ alertsEnabled, onAlertsChange }: { alertsEnabled: boolean; onAlertsChange: (enabled: boolean) => void }) {
   const [category, setCategory] = useState<Category>('All systems')
   const [vehicle, setVehicle] = useState<'Car' | 'Bike'>('Car')
   const [promptIndex, setPromptIndex] = useState(0)
@@ -81,7 +84,7 @@ export function SachetSafetyToolkit() {
         <div>
           <span className="panel-kicker"><span className="eyebrow-line" /> SACHET VAHAN / SAFETY SYSTEMS</span>
           <h2 id="safety-toolkit-title">More awareness for every journey</h2>
-          <p>Car-first monitoring, with a two-wheeler safety add-on in the roadmap.</p>
+          <p>Driver monitoring plus RoadPulse, a sensor-ready two-wheeler add-on concept.</p>
         </div>
         <div className="vehicle-switch" role="group" aria-label="Choose vehicle demo mode">
           {(['Car', 'Bike'] as const).map((option) => {
@@ -90,6 +93,20 @@ export function SachetSafetyToolkit() {
           })}
         </div>
       </div>
+
+      {vehicle === 'Bike' && <article className="bike-guardian panel" aria-labelledby="bike-guardian-title">
+        <div className="bike-guardian-copy">
+          <span className="panel-kicker"><Radar /> &nbsp; RIDER SAFETY LAB / ADD-ON CONCEPT</span>
+          <h3 id="bike-guardian-title">RoadPulse · the near-miss memory for every ride</h3>
+          <p>A retrofit pod concept that pairs rear-approach sensing with bike motion cues. It could turn a hard bump or near-miss into a privacy-conscious hazard warning for the next rider—before the same stretch catches someone else.</p>
+          <div className="bike-guardian-tags"><span><Radar /> Rear approach radar</span><span><Activity /> IMU shock + fall cues</span><span><Bluetooth /> Optional hazard beacon</span></div>
+        </div>
+        <div className="bike-guardian-side">
+          <button type="button" className="bike-alert-toggle" aria-pressed={alertsEnabled} onClick={() => onAlertsChange(!alertsEnabled)}><span><BellRing /> Sound + vibration alerts</span><strong>{alertsEnabled ? 'ON' : 'OFF'}</strong></button>
+          <div className="bike-alert-status" role="status"><i className={alertsEnabled ? 'alerts-live' : ''} />{alertsEnabled ? 'Warning channel enabled' : 'Warning channel muted'}</div>
+          <p className="bike-guardian-note">Concept only: this preview has no bike radar, IMU or connected hazard feed. Alerts need compatible hardware and validation; sound starts after monitoring is started.</p>
+        </div>
+      </article>}
 
       <div className="toolkit-layout">
         <article className="voice-coach panel">

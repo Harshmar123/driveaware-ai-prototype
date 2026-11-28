@@ -4,7 +4,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Sachet Vahan | Intelligent Mobility Safety',
-  description: 'Sachet Vahan is a car and two-wheeler mobility safety prototype with driver monitoring, voice coaching and road-awareness concepts.',
+  description: 'Sachet Vahan is a mobility safety prototype with driver monitoring, rider alerts and a sensor-ready two-wheeler safety add-on concept.',
   applicationName: 'Sachet Vahan',
   generator: 'Next.js',
   icons: {

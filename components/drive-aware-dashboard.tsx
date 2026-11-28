@@ -89,7 +89,17 @@ export function DriveAwareDashboard() {
   const [rearCamera, setRearCamera] = useState(false)
   const [navOpen, setNavOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('Overview')
-  const [soundOn, setSoundOn] = useState(false)
+  const [soundOn, setSoundOn] = useState(true)
+
+  const prepareAlerts = useCallback(() => {
+    if (typeof window === 'undefined' || !('AudioContext' in window)) return
+    audioRef.current ??= new AudioContext()
+    void audioRef.current.resume()
+  }, [])
+  const setAlertsEnabled = useCallback((enabled: boolean) => {
+    if (enabled) prepareAlerts()
+    setSoundOn(enabled)
+  }, [prepareAlerts])
 
   const addEvent = useCallback((label: string, detail: string, severity: EventItem['severity']) => {
     if (lastEventRef.current === label) return
@@ -111,6 +121,7 @@ export function DriveAwareDashboard() {
         }),
       }).catch(() => setErrorMessage('Could not save this safety event to the database.'))
     }
+    if (soundOn && severity === 'warning' && typeof navigator !== 'undefined' && 'vibrate' in navigator) navigator.vibrate([110, 45, 110])
     if (soundOn && audioRef.current) {
       const oscillator = audioRef.current.createOscillator()
       const gain = audioRef.current.createGain()
@@ -264,6 +275,7 @@ export function DriveAwareDashboard() {
   }, [addEvent])
 
   const startCamera = useCallback(async () => {
+    prepareAlerts()
     if (!navigator.mediaDevices?.getUserMedia) {
       setDetector('error')
       setErrorMessage('Camera access is unavailable. Open this page on localhost or HTTPS and check browser permissions.')
@@ -285,9 +297,10 @@ export function DriveAwareDashboard() {
       setDetector('error')
       setErrorMessage(message.includes('NotAllowed') ? 'Camera permission was denied. Allow camera access in your browser settings, then retry.' : `Camera could not start: ${message}`)
     }
-  }, [beginDetection, rearCamera])
+  }, [beginDetection, prepareAlerts, rearCamera])
 
   const startVideo = useCallback(async (file: File) => {
+    prepareAlerts()
     stopSession()
     setMode('video')
     setDetector('loading')
@@ -305,7 +318,7 @@ export function DriveAwareDashboard() {
       setDetector('error')
       setErrorMessage(`Video could not start: ${message}`)
     }
-  }, [beginDetection, stopSession])
+  }, [beginDetection, prepareAlerts, stopSession])
 
   const risk = scoreRisk(metrics, hasFace)
   const mm = String(Math.floor(elapsed / 60)).padStart(2, '0')
@@ -409,8 +422,8 @@ export function DriveAwareDashboard() {
           </div>
 
           <section className="telemetry-strip panel"><div className="telemetry-title"><div className="telemetry-icon"><Gauge /></div><span><b>Vehicle telemetry</b><small>Hardware integration unavailable</small></span></div><div className="telemetry-value"><small>SPEED</small><b>— <i>km/h</i></b></div><div className="telemetry-value"><small>ACCELERATION</small><b>— <i>m/s²</i></b></div><div className="telemetry-value"><small>TRIP DISTANCE</small><b>— <i>km</i></b></div><div className="telemetry-empty"><MicOff /> No vehicle connected <span>·</span> No synthetic data shown</div></section>
-          <SachetSafetyToolkit />
-          <footer className="page-footer"><span>SACHET VAHAN <span>·</span> ADVANCED PROTOTYPE</span><span>EXPERIMENTAL SAFETY RESEARCH <span>·</span> NOT FOR DRIVING USE</span><span>SOUMEE MAITY · CO-DEVELOPER &nbsp; / &nbsp; HARSH KUMAR · LEAD DEVELOPER</span><button onClick={() => { if (!soundOn) { audioRef.current ??= new AudioContext(); void audioRef.current.resume() } setSoundOn((value) => !value) }} aria-pressed={soundOn} title={soundOn ? 'Mute alert sounds' : 'Enable alert sounds'}>{soundOn ? <AudioLines /> : <MicOff />}{soundOn ? 'Alerts on' : 'Alerts muted'}</button></footer>
+          <SachetSafetyToolkit alertsEnabled={soundOn} onAlertsChange={setAlertsEnabled} />
+          <footer className="page-footer"><span>SACHET VAHAN <span>·</span> ADVANCED PROTOTYPE</span><span>EXPERIMENTAL SAFETY RESEARCH <span>·</span> NOT FOR DRIVING USE</span><span>SOUMEE MAITY · CO-DEVELOPER &nbsp; / &nbsp; HARSH KUMAR · LEAD DEVELOPER</span><button onClick={() => setAlertsEnabled(!soundOn)} aria-pressed={soundOn} title={soundOn ? 'Mute alert sounds' : 'Enable alert sounds'}>{soundOn ? <AudioLines /> : <MicOff />}{soundOn ? 'Alerts on' : 'Alerts muted'}</button></footer>
         </div>
       </section>
     </main>
